@@ -2,7 +2,7 @@
    - [How to install and Setup](https://github.com/SpiRIT-Collaboration/FLowAnalysis/wiki/Setup)
 - Analysis procedure
    - [process 1](flw_process1)
-   - [process 2]
+   - [process 2](flw_process2)
    - [Flattening]
    - [process 4]
    - [plotting]
