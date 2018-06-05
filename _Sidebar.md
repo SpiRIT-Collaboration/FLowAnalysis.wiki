@@ -1,2 +1,8 @@
-# Setup
-## [How to install and Setup](https://github.com/SpiRIT-Collaboration/FLowAnalysis/wiki/Setup)
+- How to Setup
+   - [How to install and Setup](https://github.com/SpiRIT-Collaboration/FLowAnalysis/wiki/Setup)
+- Analysis procedure
+   - [process 1]
+   - [process 2]
+   - [Flattening]
+   - [process 4]
+   - [plotting]
