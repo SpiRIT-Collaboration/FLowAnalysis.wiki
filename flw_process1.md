@@ -6,7 +6,7 @@ If you don't like to read some of them, change the analysis flag in the shell sc
 
 ### Edit flw_process1.sh
 
-#### Set "RUNNUMBER1" as you want to analyze. 
+1.  Set "RUNNUMBER1" as you want to analyze. 
 
 `
 \# *****> <Edit Here>
@@ -26,3 +26,7 @@ RUNNUMBER1=(\
 "2649" "2650" "2652" "2653" \
 )
 `
+
+2. Set VERSION={number}
+
+This number is added to the output root file.
