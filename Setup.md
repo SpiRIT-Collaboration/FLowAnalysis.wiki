@@ -22,4 +22,7 @@ $ cd macros
 $ soruce flw_process1.sh
 
 
+***
+ Run list is seen in runList.sh
+
  Edit FLowAnalysis/macros/flw_process1.sh
