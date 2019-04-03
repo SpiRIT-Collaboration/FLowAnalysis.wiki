@@ -1,5 +1,7 @@
 - How to Setup
    - [How to install and Setup](https://github.com/SpiRIT-Collaboration/FLowAnalysis/wiki/Setup)
+- Flow Task 
+   - run_analysis
 - Analysis procedure
    - [process 1](flw_process1)
    - [process 2](flw_process2)
