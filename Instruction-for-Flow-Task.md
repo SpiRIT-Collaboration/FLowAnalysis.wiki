@@ -1,4 +1,4 @@
-# Macros 
+# Flow Task macros
 * run_analysis.C    Main process; Shell script is run_analysis.sh 
 * DoFlattening.C
 * DoFlowAnalysis.C
