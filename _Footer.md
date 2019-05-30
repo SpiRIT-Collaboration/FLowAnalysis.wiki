@@ -39,7 +39,7 @@ $ Edit DoRPAnalysis.sh
 
 ## The Last step
 
-$ source DoFlow.sh
+$ source DoFlow.sh or DoFlow_adv.sh
 
 $ runonebyone
 
