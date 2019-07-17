@@ -37,10 +37,17 @@ RUN={$RNF124} VER=25 SUFX=BTt root -q -b DoFlattening.C\(10\) --> Index 10: full
 $ Edit DoRPAnalysis.sh
 
 
+## Fourth step
+$LC=0 UC=55 RUN={$RNF132} VER=$MNVERSION OUTVER=$MNOVER root DoFlow_adv.C
+root [1] PsiAngleDependence()
+
+$LC=0 UC=55 RUN={$RNF132} VER=$MNVERSION OUTVER=$MNOVER root DoFlow_adv.C
+root [1] CentralityDependence()
+
 ## The Last step
 
 $ source DoFlow.sh or DoFlow_adv.sh
 
-$ runonebyone
+$ runbatch
 
 Make plots for v1 and v2 as a function of rapidity and pt for each rapidity bin. 
