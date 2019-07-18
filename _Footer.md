@@ -14,14 +14,14 @@ RUNNUMBER1=(${RNF132}) --> $RNF132 is defined in runList.sh
 
 $ source run_analysis.sh
 
-$ process &     --> run for files defined by RUNNUMBER1
+$ execb         --> Execute he first run defined by RUNNUMBER1
 
-$ exec          --> test run with the first run
+$ execc         --> Execute the whole runs from the second.
 
 {
 $ export MEVT=  --> if run for all events, otherwise, export MEVT=## 
 
-$ execb         --> test run with the first run
+$ execa         --> test run with the first run
 }
 
 ## Second step
@@ -38,17 +38,21 @@ $ Edit DoRPAnalysis.sh
 
 
 ## Fourth step
-$LC=0 UC=55 RUN={$RNF132} VER=$MNVERSION OUTVER=$MNOVER root DoFlow_adv.C
+$ source DoFlow.sh
+
+Then,
+ 
+$ LC=0 UC=55 RUN={$RNF132} VER=$MNVERSION OUTVER=$MNOVER root DoFlow_adv.C
 
 root [1] PsiAngleDependence()
 
-$LC=0 UC=55 RUN={$RNF132} VER=$MNVERSION OUTVER=$MNOVER root DoFlow_adv.C
+$ LC=0 UC=55 RUN={$RNF132} VER=$MNVERSION OUTVER=$MNOVER root DoFlow_adv.C
 
 root [1] CentralityDependence()
 
 ## The Last step
 
-$ source DoFlow.sh or DoFlow_adv.sh
+$ LC=0 UC=55 RUN={$RNF132} VER=$MNVERSION OUTVER=$MNOVER root DoFlow_adv.C
 
 $ runbatch
 
