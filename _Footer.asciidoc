@@ -31,10 +31,33 @@ RUN={$RNF124} VER=25 SUFX=BTt root -q -b DoFlattening.C\(10\) --> Index 10: full
 ## Third step
 
 $ Edit DoRPAnalysis.sh
+----
+source runList.sh
+RUNNUMBER1=(${RNF132})
+#RUNNUMBER1=(${RNF132r})                                                                                                                                                                                                                                                                           
+#RUNNUMBER1=(${RNF124})                                                                                                                                                                                                                                                                            
+#RUNNUMBER1=(${RNF108})                                                                                                                                                                                                                                                                            
+#RUNNUMBER1=(${RNF132})                                                                                                                                                                                                                                                                            
+#RUNNUMBER1=(${RNF112})                                                                                                                                                                                                                                                                            
 
+DBVERSION=33
+VERSION=33.0
+SUFX=BTt
+----
+
+$ corr
+
+$ allcorr
 
 ## Fourth step
 $ source DoFlow.sh
+----
+MNDB=BTt                           ##<---                                                                                                                                                                                                                                                          
+MNVERSION=33.0                     ##   <------@@ output                                                                                                                                                                                                                                           
+export MNSPID=2                    ##<--- pid: 2:p, 3:d, 4:t, 5:3He, 6:4He, 7:n, 8:n                                                                                                                                                                                                               
+export MNMACRO=DoFlow_adv.C        ##<---                                                                                                                                                                                                                                                          
+export MNRNF={$RNF132}
+----
 
 Then,
  
