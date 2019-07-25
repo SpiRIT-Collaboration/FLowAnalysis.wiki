@@ -21,35 +21,20 @@ $ execa         --> test run with the first run
 
 
 ## Second step
+$ Edit DoRPAnalysis.sh
 
-$ Edit DoFlattening.sh
 ----
-RUN={$RNF124} VER=25 SUFX=BTt root -q -b DoFlattening.C\(11\) --> Index 10: full event, 11:sub-event
-RUN={$RNF124} VER=25 SUFX=BTt root -q -b DoFlattening.C\(10\) --> Index 10: full event, 11:sub-event
+export BEAMSN=$RNF108 <<-- or $RNF132 or $RNF112 or $RNF124
+export DBVERSION=35
+export VERSION=35.0
+export MNDB=BTt
 ----
+
+$ source DoRPAnalysis.sh
+$ docorrection
+
 
 ## Third step
-
-$ Edit DoRPAnalysis.sh
-----
-source runList.sh
-RUNNUMBER1=(${RNF132})
-#RUNNUMBER1=(${RNF132r})                                                                                                                                                                                                                                                                           
-#RUNNUMBER1=(${RNF124})                                                                                                                                                                                                                                                                            
-#RUNNUMBER1=(${RNF108})                                                                                                                                                                                                                                                                            
-#RUNNUMBER1=(${RNF132})                                                                                                                                                                                                                                                                            
-#RUNNUMBER1=(${RNF112})                                                                                                                                                                                                                                                                            
-
-DBVERSION=33
-VERSION=33.0
-SUFX=BTt
-----
-
-$ corr
-
-$ allcorr
-
-## Fourth step
 $ source DoFlow.sh
 ----
 MNDB=BTt                           ##<---                                                                                                                                                                                                                                                          
