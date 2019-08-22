@@ -2,8 +2,10 @@
    - [How to install and Setup](https://github.com/SpiRIT-Collaboration/FLowAnalysis/wiki/Setup)
 - Particle selection
   - [STSpiRITTPCTask](SpiRITTPCTasks)
+- Track quality flag
+  - [Flag](STParticle_flags)
 - Flow Task 
-   - [run_analysis](FlowTask)
+  - [run_analysis](FlowTask)
 - Analysis procedure (OLD before 2019)
    - [process 1](flw_process1)
    - [process 2](flw_process2)
