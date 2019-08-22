@@ -1,6 +1,8 @@
 # Manual for Flow Analysis
 
 ## First step 
+Reconstructed track files and BDC, NeuLAND, Katana, and Kyoto Array is combined into one files run by run. 
+Track quality flag is set then reaction plane is obtained. If flattening correction database is prepared, corrected parameters are also stored in the output.
 
 $ Edit run_analysis.sh
 ----
@@ -21,43 +23,39 @@ $ execa         --> test run with the first run
 
 
 ## Second step
+Calculate flattening correction factors then corrected.
+Databases of data/mlt_132Sn.v#.#.root and data/psi_132Sn.v#.#.root are created.
+
 $ Edit DoRPAnalysis.sh
 
 ----
 export BEAMSN=$RNF108 <<-- or $RNF132 or $RNF112 or $RNF124
 export DBVERSION=35
-export VERSION=35.0
-export MNDB=BTt
+export VERSION=35.0         ##<- output file version
+export MNDB=BTt             ##<- output file sufix
 ----
 
 $ source DoRPAnalysis.sh
-$ docorrection
+$ docorrection             <- Getting correction factor and correction is done sequentially. 
 
 
 ## Third step
+$ Edit DoFlow.sh
+----
+##---->>> EDIT here                                                                                                                                      
+export MNMACRO=DoFlow_adv.C        ##<--- MACRO name                                                                                                     
+export MNRNF={$RNF132}             ##<---                                                                                                                
+export MNDB=BTt                    ##<---                                                                                                                
+export MNVERSION=39.0              ##   <------@@ input                                                                                                  
+export MNOVER=0
+##<-----------       
+----
+
 $ source DoFlow.sh
-----
-MNDB=BTt                           ##<---                                                                                                                                                                                                                                                          
-MNVERSION=33.0                     ##   <------@@ output                                                                                                                                                                                                                                           
-export MNSPID=2                    ##<--- pid: 2:p, 3:d, 4:t, 5:3He, 6:4He, 7:n, 8:n                                                                                                                                                                                                               
-export MNMACRO=DoFlow_adv.C        ##<---                                                                                                                                                                                                                                                          
-export MNRNF={$RNF132}
-----
 
-Then,
- 
-$ LC=0 UC=55 RUN={$RNF132} VER=$MNVERSION OUTVER=$MNOVER root DoFlow_adv.C
-
-root [1] PsiAngleDependence()
-
-$ LC=0 UC=55 RUN={$RNF132} VER=$MNVERSION OUTVER=$MNOVER root DoFlow_adv.C
-
-root [1] CentralityDependence()
+$ run -1                           <- Psi angle correction and centrality dependence correction will be done.
 
 ## The Last step
-
-$ LC=0 UC=55 RUN={$RNF132} VER=$MNVERSION OUTVER=$MNOVER root DoFlow_adv.C
-
-$ runbatch
+$ runbatch 2                      <- 2: proton, 3: deuteron, 4: triton, 5: 3He, 6: 4He
 
 Make plots for v1 and v2 as a function of rapidity and pt for each rapidity bin. 
