@@ -36,6 +36,7 @@ export MNDB=BTt             ##<- output file sufix
 ----
 
 $ source DoRPAnalysis.sh
+
 $ docorrection             <- Getting correction factor and correction is done sequentially. 
 
 
