@@ -12,3 +12,6 @@
    - [Flattening](Flattening-CalibFlw)
    - [process 4]
    - [plotting]
+- Analysis procedure (updated)
+   - [Step 1] run_analysis(.sh .C) Read and combine recoData and BigRIPS data
+   - [Step 2] DoAna.sh. DoFlattening.C 
