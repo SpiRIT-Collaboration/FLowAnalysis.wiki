@@ -1,6 +1,6 @@
 # Manual for Flow Analysis
 
-## First step 
+## Step 1 
 Reconstructed track files and BDC, NeuLAND, Katana, and Kyoto Array is combined into one files run by run. 
 Track quality flag is set then reaction plane is obtained. If flattening correction database is prepared, corrected parameters are also stored in the output.
 
