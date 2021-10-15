@@ -1,0 +1,16 @@
+## Acceptance correction
+### Procedure
+$ cd macros
+
+$ source DoAna.sh
+
+$ data108 (eg.)
+
+$ root PlotTrackQuality.C
+
+$ cd ../EffCorrection
+ edit unfoldLCPSpectra(.C .h) as you need.
+`seltrak`
+
+$ root unfoldLCPSpectra.C
+
