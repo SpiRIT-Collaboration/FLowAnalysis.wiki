@@ -35,7 +35,7 @@ export VERSION=35.0         ##<- output file version
 export MNDB=BTt             ##<- output file sufix
 ----
 
-$ source DoRPAnalysis.sh
+$ source DoAna.sh
 
 $ docorrection             <- Getting correction factor and correction is done sequentially. 
 
