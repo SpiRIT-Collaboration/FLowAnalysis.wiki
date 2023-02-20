@@ -1,23 +1,17 @@
-* Particle Definition
-
-void STKParticle::SetRecoTrack(STRecoTrack *atrack, STRecoTrack *atrackva)
-{
+# Particle Definition
+ 
+  void STKParticle::SetRecoTrack(STRecoTrack *atrack, STRecoTrack *atrackva)
+ {
   Clear();
   fRTrack  = atrack;  // trackArray
   fVATrack = atrackva; // trackVAArra
-
   fdEdx   = fVATrack -> GetdEdxWithCut(0, 0.7);
   forigP3 = fVATrack -> GetMomentumTargetPlane(); //v56                                                                                     
   fncl    = fVATrack -> GetClusterIDArray() -> size();
   frmom   = forigP3;
-
   fP    = forigP3.Mag();
   fChar = fVATrack->GetCharge();
   fGFChar = fVATrack->GetGenfitCharge();
-
-  //  fPID  = STPID::GetPDG(fVATrack->GetPID());                                                                                            
-  //  fPIDProbability = fVATrack->GetPIDProbability();                                                                                      
-
   rVertexID      =  fRTrack -> GetVertexID();
   rHelixID       =  fRTrack -> GetHelixID();
   rdEdxPointSize =  fRTrack -> GetdEdxPointArray() -> size();
@@ -25,11 +19,6 @@ void STKParticle::SetRecoTrack(STRecoTrack *atrack, STRecoTrack *atrackva)
   rPOCAVertex    =  fRTrack -> GetPOCAVertex();
   rChi2          =  fRTrack -> GetChi2();
   rncl           =  fRTrack -> GetClusterIDArray() -> size();  //<- rClusterSize(STParticle.hh)
-
-  // quality flag                                                                                                                           
-  //  if( fdEdx > maxdEdx  || fdEdx <= 0 ) SetdEdxFlag(0);                                                                                  
-  //  if( fGFChar != fChar )               SetMassFlag(0);                                                                                  
-
   // vertex pos                                                                                                                             
   Bool_t bgtrack =
     (abs(fRTrack->GetPOCAVertex().Z() + 14.85 ) <= 3.* 1.33) &&
@@ -37,14 +26,13 @@ void STKParticle::SetRecoTrack(STRecoTrack *atrack, STRecoTrack *atrackva)
     (abs(fRTrack->GetPOCAVertex().Y() + 205.) <= 20. );
   if( !bgtrack )
     SetVertexAtTargetFlag(0);  //fVatTargetf
-
-
   SetGoodTrackFlag();
-}
+ }
 
-* Setup Track quality flag
-void STSpiRITTPCTask::SetupTrackQualityFlag(STKParticle *apart) 
-{
+
+# Setup Track quality flag
+ void STSpiRITTPCTask::SetupTrackQualityFlag(STKParticle *apart) 
+ {
   if( bmA == 100 ) {
     cout << " vDistance " << apart->GetDistanceAtVertex() << " NDF " << apart->GetNDF() << endl;
     return ;
@@ -60,22 +48,18 @@ void STSpiRITTPCTask::SetupTrackQualityFlag(STKParticle *apart)
        apart->SetMomentumFlag(0);
      }
    }
-
-}
-
-void STKParticle::SetVertex(TVector3 value)
-{
+ }
+  void STKParticle::SetVertex(TVector3 value)
+ {
   fvertex = value;
   rDist = (rPOCAVertex - fvertex).Mag();
 
   if( rDist > 20 ) SetDistanceAtVertexFlag(0); //fdistanceatvertexf
+ }
 
-}
-
-* Flag definition
-
-void STKParticle::SetGoodTrackFlag()
-{
+# Flag definition
+ void STKParticle::SetGoodTrackFlag()
+ {
   fgoodtrackf = fgoodtrackf != 0 ?
     1     * fdoublef    +
     10    * fmomentumf  +
@@ -84,4 +68,4 @@ void STKParticle::SetGoodTrackFlag()
     10000 * fVatTargetf +
     100000* fdistanceatvertexf
     : 0;
-}
+ }
